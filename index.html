@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TST UC11 - Presencialidade</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/dragula.min.css">
+    <link rel="stylesheet" href="assets/css/pace-theme-barber-shop.css">
+</head>
+
+<body>
+    <div class="tela-landscape">
+        <img src="assets/img/vire.gif" alt="vire o celular para o modo paisagem">
+        <p>Por favor, use o modo paisagem para acessar este conteúdo.</p>
+    </div>
+    <div class="loader">
+        <p>Carregando...</p>
+    </div>
+    <div class="wrapper">
+        <div class="tela tela-inicial">
+            <h1>Contratante x prestadora:<br> planejamento, execução e avaliação</h1>
+            <button>Iniciar</button>
+            <img src="assets/img/logo_Senac.png" alt="" class="logo-senac">
+        </div>
+        <div class="tela tela-jogo">
+            <button class="btn-ajuda">?</button>
+            <div class="tabela-jogo">
+                <div class="coluna">
+                    <div class="header-cell">
+                        <p>Etapa</p>
+                    </div>
+                    <div class="cell">
+                        <p>Levantamento das necessidades</p>
+                    </div>
+                    <div class="cell">
+                        <p>Planejamento</p>
+                    </div>
+                    <div class="cell">
+                        <p>Contratação</p>
+                    </div>
+                    <div class="cell">
+                        <p>Execução</p>
+                    </div>
+                    <div class="cell">
+                        <p>Avaliação da aprendizagem</p>
+                    </div>
+                    <div class="cell">
+                        <p>Avaliação dos resultados</p>
+                    </div>
+                    <div class="cell">
+                        <p>Documentação</p>
+                    </div>
+                </div>
+                <div class="coluna">
+                    <div class="header-cell">
+                        <p>Contratante</p>
+                    </div>
+                    <div class="cell drag-in" id="slot-1"></div>
+                    <div class="cell drag-in" id="slot-2"></div>
+                    <div class="cell drag-in" id="slot-3"></div>
+                    <div class="cell drag-in" id="slot-4"></div>
+                    <div class="cell drag-in" id="slot-5"></div>
+                    <div class="cell drag-in" id="slot-6"></div>
+                    <div class="cell drag-in" id="slot-7"></div>
+                </div>
+                <div class="coluna">
+                    <div class="header-cell">
+                        <p>Prestadora</p>
+                    </div>
+                    <div class="cell drag-in" id="slot-8"></div>
+                    <div class="cell drag-in" id="slot-9"></div>
+                    <div class="cell drag-in" id="slot-10"></div>
+                    <div class="cell drag-in" id="slot-11"></div>
+                    <div class="cell drag-in" id="slot-12"></div>
+                    <div class="cell drag-in" id="slot-13"></div>
+                    <div class="cell drag-in" id="slot-14"></div>
+                </div>
+            </div>
+            <div class="opcoes-container-1">
+                <button>Ação 01</button>
+                <button>Ação 02</button>
+                <button>Ação 03</button>
+                <button>Ação 04</button>
+                <button>Ação 05</button>
+                <button>Ação 06</button>
+                <button>Ação 07</button>
+                <button>Ação 08</button>
+                <button>Ação 09</button>
+                <button>Ação 10</button>
+                <button>Ação 11</button>
+                <button>Ação 12</button>
+                <button>Ação 13</button>
+                <button>Ação 14</button>
+            </div>
+            <p class="enunciado">Arraste cada ação para a coluna correspondente, identificando as responsabilidades da Contratante e da Prestadora em cada etapa.</p>
+            <div class="opcoes-wrapper">
+                <div class="opcoes-container">
+                    <button class="drag-button active" data-target="slot-8">
+                        <img src="assets/img/grip.svg" alt="">
+                        Analisa as necessidades e propõe a solução educacional.</button>
+                    <button class="drag-button active" data-target="slot-2">
+                        <img src="assets/img/grip.svg" alt="">
+                        Define público, cronograma e objetivos da empresa.</button>
+                    <button class="drag-button active" data-target="slot-1">
+                        <img src="assets/img/grip.svg" alt="">
+                        Identifica riscos, exigências legais e necessidade de capacitação.</button>
+                    <button class="drag-button" data-target="slot-13">
+                        <img src="assets/img/grip.svg" alt="">
+                        Fornece instrumentos e apoio para avaliar a eficácia do
+                        treinamento.</button>
+                    <button class="drag-button" data-target="slot-5">
+                        <img src="assets/img/grip.svg" alt="">
+                        Verifica se os trabalhadores desenvolveram as competências, habilidades e
+                        atitudes no desempenho
+                        de suas atividades diárias.</button>
+                    <button class="drag-button" data-target="slot-10">
+                        <img src="assets/img/grip.svg" alt="">
+                        Apresenta equipe qualificada, proposta técnica e comprovação de
+                        competência.</button>
+                    <button class="drag-button" data-target="slot-6">
+                        <img src="assets/img/grip.svg" alt="">
+                        Analisa mudanças nos indicadores e nos comportamentos de
+                        segurança.</button>
+                    <button class="drag-button" data-target="slot-12">
+                        <img src="assets/img/grip.svg" alt="">
+                        Aplica provas e atividades práticas e também registra os
+                        resultados.</button>
+                    <button class="drag-button" data-target="slot-9">
+                        <img src="assets/img/grip.svg" alt="">
+                        Elabora o Projeto Pedagógico e define metodologia, conteúdos e
+                        avaliações.</button>
+                    <button class="drag-button" data-target="slot-14">
+                        <img src="assets/img/grip.svg" alt="">
+                        Emite certificados e fornece toda a documentação técnica do
+                        treinamento.</button>
+                    <button class="drag-button" data-target="slot-7">
+                        <img src="assets/img/grip.svg" alt="">
+                        Mantém registros para atender às exigências legais.</button>
+                    <button class="drag-button" data-target="slot-3">
+                        <img src="assets/img/grip.svg" alt="">
+                        Seleciona a empresa considerando qualificação, experiência e atendimento às
+                        NRs.</button>
+                    <button class="drag-button" data-target="slot-4">
+                        <img src="assets/img/grip.svg" alt="">
+                        Disponibiliza trabalhadores, horários e informações da empresa.</button>
+                    <button class="drag-button" data-target="slot-11">
+                        <img src="assets/img/grip.svg" alt="">
+                        Realiza o treinamento utilizando os recursos e métodos
+                        planejados.</button>
+                </div>
+            </div>
+            <button class="btn-next">Continuar</button>
+            <div class="backdrop">
+                <div class="modal">
+                    <p>A empresa contratante e a empresa prestadora de serviços têm responsabilidades complementares durante todo o processo de capacitação. Enquanto a contratante define as necessidades e verifica os resultados esperados, a prestadora é responsável pelo planejamento pedagógico e pela execução técnica do treinamento. </p>
+                    <p>Identifique a visão da empresa contratante e da empresa prestadora de serviços em cada etapa do processo de contratação das ações educativas. Depois, arraste cada afirmação para a coluna correta: </p>
+                    <ul>
+                        <li>Visão da empresa contratante</li>
+                        <li>Visão da empresa prestadora de serviços</li>
+                    </ul>
+                    <p>Ao finalizar, verifique se todas as responsabilidades foram corretamente relacionadas.</p>
+                    <button>Fechar</button>
+                </div>
+            </div>
+        </div>
+        <div class="tela tela-final">
+            <div class="content">
+                <h3>Parabéns!</h3>
+                <p>Você compreende o processo de gestão das ações educativas em SST, incluindo a identificação das necessidades de treinamento, os critérios para seleção de empresas prestadoras de serviços, o planejamento dos treinamentos e a avaliação de sua eficácia.</p>
+                <p>Neste exercício, você comparou a visão da empresa contratante e da empresa prestadora de serviços sobre o planejamento, a contratação, a execução e a avaliação de treinamentos em segurança do trabalho.</p>
+            </div>
+            <img src="assets/img/logo_Senac.png" alt="" class="logo-senac">
+        </div>
+    </div>
+
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src='assets/js/dragula.min.js'></script>
+    <script src="assets/js/pace.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

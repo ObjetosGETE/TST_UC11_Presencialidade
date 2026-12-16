@@ -1,0 +1,426 @@
+@font-face {
+    font-family: 'Marker';
+    src: url('../BungeeInline-Regular.ttf');
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html,
+body {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    // background-color: #e5e5f7;
+    // background: radial-gradient(circle, transparent 20%, #e5e5f7 20%, #e5e5f7 80%, transparent 80%, transparent), radial-gradient(circle, transparent 20%, #e5e5f7 20%, #e5e5f7 80%, transparent 80%, transparent) 20px 20px, linear-gradient(#b0b4ee 1.6px, transparent 1.6px) 0 -0.8px, linear-gradient(90deg, #b0b4ee 1.6px, #e5e5f7 1.6px) -0.8px 0;
+    // background-size: 40px 40px, 40px 40px, 20px 20px, 20px 20px;
+}
+
+.wrapper {
+    margin: auto;
+    width: 1920px;
+    height: 1080px;
+    position: fixed;
+    left: calc(50% - 1920px / 2);
+    top: calc(50% - 1080px / 2);
+    background-color: #99aebb;
+    overflow: hidden;
+
+    .tela {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+
+        &.tela-jogo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #99aebb;
+            // background-color: #036280;
+            // background-color: #f1f1e6;
+
+            .btn-ajuda {
+                top: 25px;
+                right: 25px;
+                width: 50px;
+                height: 50px;
+                border: none;
+                cursor: pointer;
+                font-size: 30px;
+                color: #036280;
+                position: absolute;
+                border-radius: 6px;
+                background-color: white;
+                box-shadow: 2px 2px 3px #333;
+
+                &:hover {
+                    transform: translateY(-3px);
+                }
+            }
+
+            .btn-next {
+                position: absolute;
+                bottom: 0px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 26px;
+                margin: 40px auto;
+                padding: 16px 64px;
+                border-radius: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                background-color: #036280;
+                color: white;
+                border: none;
+
+                &:hover {
+                    transform: translateX(-50%) translateY(-2px);
+                    box-shadow: 2px 2px 4px #333;
+                }
+            }
+        }
+
+        .backdrop {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            background-color: rgba(55, 55, 55, .5);
+            z-index: 10;
+
+            .modal {
+                background-color: white;
+                width: 1000px;
+                padding: 40px;
+                border-radius: 16px;
+                box-shadow: 4px 4px 4px #333;
+
+                p,
+                li {
+                    font-size: 28px;
+                    line-height: 36px;
+                    margin-bottom: 15px;
+                }
+
+                ul {
+                    margin-top: 15px;
+                    margin-left: 20px;
+                }
+
+                button {
+                    display: block;
+                    font-size: 24px;
+                    margin: 40px auto 0 auto;
+                    padding: 16px 64px;
+                    border-radius: 16px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    background-color: #036280;
+                    color: white;
+                    border: none;
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 2px 2px 4px #333;
+                    }
+                }
+            }
+        }
+
+        &.tela-inicial {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #FFF;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(3, 98, 128, .9) 100%);
+
+            h1 {
+                font-size: 48px;
+                text-align: center;
+                font-family: 'Marker';
+            }
+
+            button {
+                font-size: 30px;
+                margin: 40px auto;
+                padding: 16px 64px;
+                border-radius: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                background-color: #036280;
+                color: white;
+                border: none;
+
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 2px 2px 4px #333;
+                }
+            }
+
+        }
+    }
+
+    .logo-senac {
+        position: absolute;
+        left: 25px;
+        bottom: 25px;
+        width: 150px;
+    }
+
+    .tabela-jogo {
+        display: flex;
+        background-color: white;
+        margin: 20px auto;
+        width: 1500px;
+        font-size: 20px;
+
+        .coluna {
+            width: 35%;
+        }
+
+        .cell,
+        .header-cell {
+            text-align: center;
+            width: 100%;
+            border: 1px solid black;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6px;
+
+            p {
+                margin: 0;
+                font-size: 26px;
+                width: fit-content;
+            }
+        }
+
+
+        .header-cell {
+            background-color: #036280;
+
+            p {
+                color: white;
+                font-size: 28px;
+                font-weight: 600;
+            }
+        }
+
+        .drag-in {
+            .drag-button {
+                width: 100%;
+                height: 100%;
+                border: none;
+                font-size: 18px;
+                background-color: transparent;
+                position: relative;
+                pointer-events: none;
+
+                img {
+                    display: none;
+                }
+
+                &.correto::after {
+                    top: -20px;
+                    width: 40px;
+                    content: '';
+                    right: -20px;
+                    height: 40px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background-size: 30px;
+                    background-color: white;
+                    border: 3px solid #00b300;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-image: url('../img/check.svg');
+                }
+            }
+        }
+
+    }
+
+    .opcoes-container-1 {
+        display: none;
+    }
+
+    .enunciado {
+        font-size: 20px;
+        background-color: white;
+        padding: 6px 24px;
+        border-radius: 12px;
+
+    }
+
+    .opcoes-wrapper {
+        padding: 10px;
+        height: 110px;
+        margin: 20px;
+    }
+
+    .opcoes-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        max-height: 350px;
+
+        border-radius: 15px;
+        // background-color: #46c089;
+        // box-shadow: 2px 2px 2px #333;
+        // background-color: rgba(3, 98, 128, .3);
+    }
+
+    .tela-final {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background-color: #99aebb;
+
+        .content {
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 16px;
+            padding: 36px 24px;
+        }
+
+
+        h3 {
+            font-size: 42px;
+        }
+
+        p {
+            font-size: 32px;
+            max-width: 1100px;
+            text-align: center;
+            margin: 40px auto;
+        }
+
+        button {
+            font-size: 30px;
+            margin: 0px auto;
+            padding: 16px 64px;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    }
+}
+
+.loader {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: linear-gradient(90deg, #004A8E 0%, #2d74b7 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10;
+
+    p {
+
+        color: white;
+        font-size: 40px;
+        margin-top: -100px;
+    }
+}
+
+.drag-button,
+.gu-mirror {
+    margin: 5px;
+    border: none;
+    cursor: grab;
+    font-size: 20px;
+    max-width: 450px;
+    height: 110px;
+    padding: 10px 15px;
+    padding-left: 5px;
+    border-radius: 10px;
+    position: relative;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    color: black;
+
+    img {
+        height: 100%;
+        width: 30px;
+        opacity: .5;
+        margin-right: 8px;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 4px 4px 4px #333;
+    }
+}
+
+@media only screen and (orientation: landscape) and (max-height: 500px) {
+    .gu-mirror {
+        font-size: 8px !important;
+
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    .loader p {
+        font-size: 32px;
+    }
+
+    .wrapper .tela .backdrop .modal {
+        width: 1300px;
+
+        p,
+        li {
+            font-size: 32px;
+        }
+    }
+}
+
+
+.tela-landscape {
+    width: 100%;
+    z-index: 100;
+    height: 100%;
+    padding: 20px;
+    display: none;
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    position: absolute;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #497e96;
+
+    img {
+        max-width: 50vw;
+    }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+    .tela-landscape {
+        display: flex;
+    }
+}
